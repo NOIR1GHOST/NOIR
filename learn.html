@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOIR GURNEY — Coding Guide</title>
+<meta name="description" content="Pick a language and learn it with the best free teachers on the web.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+    :root{
+        --violet:#6a00ff; --magenta:#b517ff; --pink:#ff6bff; --ice:#9be8ff;
+        --text-soft:#e9c9ff;
+        --glass-bg:linear-gradient(160deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+        --glass-stroke:rgba(255,255,255,0.14);
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{min-height:100vh;overflow-x:hidden;position:relative;font-family:'Unbounded',sans-serif;
+        text-align:center;color:#fff;padding:30px 20px;background:#020008;}
+    ::selection{background:var(--magenta);color:#fff;}
+    ::-webkit-scrollbar{width:10px;}
+    ::-webkit-scrollbar-track{background:#05000f;}
+    ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--violet),var(--magenta));border-radius:5px;}
+
+    /* ── DEEP SPACE ── */
+    .space{position:fixed;inset:0;z-index:-10;pointer-events:none;overflow:hidden;
+        background:radial-gradient(ellipse 130% 100% at 50% 45%, rgba(48,0,90,.5) 0%, rgba(20,0,45,.6) 32%, rgba(7,0,18,.92) 62%, #020008 100%), #020008;}
+    .nebula{position:absolute;border-radius:50%;filter:blur(55px);opacity:.45;mix-blend-mode:screen;}
+    .nebula1{width:55vw;height:45vh;top:-10vh;left:-15vw;background:radial-gradient(circle, rgba(110,0,230,.5), rgba(55,0,120,.22) 55%, transparent 75%);animation:nebulaDrift1 44s ease-in-out infinite alternate;}
+    .nebula2{width:50vw;height:50vh;bottom:-18vh;right:-12vw;background:radial-gradient(circle, rgba(170,30,255,.35), rgba(80,0,165,.18) 55%, transparent 75%);animation:nebulaDrift2 52s ease-in-out infinite alternate;}
+    @keyframes nebulaDrift1{from{transform:translate(0,0) scale(1);}to{transform:translate(7vw,5vh) scale(1.12);}}
+    @keyframes nebulaDrift2{from{transform:translate(0,0) scale(1.08);}to{transform:translate(-6vw,-4vh) scale(.96);}}
+
+    /* ── THE BLACK HOLE ── */
+    .blackhole{position:fixed;top:50%;left:50%;width:0;height:0;z-index:-5;pointer-events:none;}
+    .bh-tilt{position:absolute;top:0;left:0;width:0;height:0;transform:rotate(-7deg);}
+    .bh-ambient{position:absolute;width:150vmin;height:150vmin;top:-75vmin;left:-75vmin;border-radius:50%;
+        background:radial-gradient(circle, rgba(190,90,255,.20) 0%, rgba(120,20,240,.13) 22%, rgba(60,0,140,.08) 42%, transparent 68%);
+        animation:ambientPulse 9s ease-in-out infinite;}
+    @keyframes ambientPulse{0%,100%{opacity:.85;transform:scale(1);}50%{opacity:1;transform:scale(1.05);}}
+    .bh-disk{position:absolute;width:112vmin;height:112vmin;top:-56vmin;left:-56vmin;transform:scaleY(.19);}
+    .bh-disk.back{clip-path:inset(0 0 50% 0);z-index:1;}
+    .bh-disk.front{clip-path:inset(50% 0 0 0);z-index:6;}
+    .bh-disk-color{position:absolute;inset:0;border-radius:50%;
+        background:radial-gradient(circle closest-side, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 26%, rgba(255,252,255,1) 28%, rgba(255,224,255,1) 35%, rgba(248,160,255,.95) 43%, rgba(195,85,255,.8) 52%, rgba(120,20,245,.55) 61%, rgba(60,0,150,.25) 68%, transparent 73%);}
+    .bh-disk-streaks{position:absolute;inset:0;border-radius:50%;
+        background:repeating-conic-gradient(from 0deg, rgba(255,255,255,0) 0deg 6deg, rgba(255,235,255,.45) 13deg 17deg, rgba(255,255,255,0) 24deg 33deg, rgba(255,200,255,.28) 38deg 41deg, rgba(255,255,255,0) 48deg 60deg);
+        -webkit-mask:radial-gradient(circle closest-side, transparent 0 27%, black 33% 56%, transparent 68%);
+        mask:radial-gradient(circle closest-side, transparent 0 27%, black 33% 56%, transparent 68%);
+        opacity:.45;animation:diskSpin 16s linear infinite;}
+    @keyframes diskSpin{from{transform:rotate(0);}to{transform:rotate(360deg);}}
+    .bh-halo{position:absolute;width:39vmin;height:39vmin;top:-19.5vmin;left:-19.5vmin;border-radius:50%;z-index:2;
+        background:radial-gradient(circle closest-side, transparent 0 80%, rgba(255,240,255,.95) 86%, rgba(230,130,255,.75) 91%, rgba(140,30,255,.35) 96%, transparent 100%);
+        -webkit-mask:linear-gradient(to bottom, black 0 42%, rgba(0,0,0,.45) 58%, rgba(0,0,0,.65) 100%);
+        mask:linear-gradient(to bottom, black 0 42%, rgba(0,0,0,.45) 58%, rgba(0,0,0,.65) 100%);
+        animation:haloShimmer 6s ease-in-out infinite;}
+    @keyframes haloShimmer{0%,100%{opacity:.78;}50%{opacity:1;}}
+    .bh-horizon{position:absolute;width:30vmin;height:30vmin;top:-15vmin;left:-15vmin;border-radius:50%;z-index:3;background:#000;box-shadow:inset 0 0 3vmin 1vmin rgba(0,0,0,1);}
+    .bh-photon{position:absolute;width:30.6vmin;height:30.6vmin;top:-15.3vmin;left:-15.3vmin;border-radius:50%;z-index:4;
+        box-shadow:0 0 .5vmin .12vmin rgba(255,248,255,.95), 0 0 2.2vmin .4vmin rgba(235,150,255,.7), 0 0 6vmin 1.2vmin rgba(150,30,255,.4), inset 0 0 1.5vmin rgba(255,225,255,.8);
+        animation:photonShimmer 5s ease-in-out infinite;}
+    @keyframes photonShimmer{0%,100%{opacity:.8;}50%{opacity:1;}}
+
+    .stars{position:fixed;inset:0;overflow:hidden;z-index:-2;pointer-events:none;}
+    .star{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 4px rgba(255,255,255,.9),0 0 9px rgba(181,23,255,.8);animation:twinkle ease-in-out infinite;}
+    @keyframes twinkle{0%,100%{opacity:1;}50%{opacity:.3;}}
+    .vignette{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center, transparent 42%, rgba(2,0,8,.6) 100%);}
+
+    /* ── BUTTONS ── */
+    .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+        border:1px solid rgba(255,255,255,.16);border-radius:999px;cursor:pointer;font-family:'Unbounded',sans-serif;
+        font-weight:800;color:#fff;text-decoration:none;padding:14px 30px;font-size:15px;
+        background:linear-gradient(120deg,var(--violet) 0%,var(--magenta) 40%,#ff5ce1 70%,var(--violet) 100%);background-size:220% auto;
+        box-shadow:0 8px 24px -8px rgba(140,20,255,.55), inset 0 1px 0 rgba(255,255,255,.25);
+        transition:background-position .55s ease, transform .3s cubic-bezier(.2,.9,.3,1.4), box-shadow .3s ease;}
+    .btn::after{content:'';position:absolute;top:0;left:-70%;width:45%;height:100%;
+        background:linear-gradient(105deg, transparent 0%, rgba(255,255,255,.55) 50%, transparent 100%);transform:skewX(-22deg);transition:left .65s ease;pointer-events:none;}
+    .btn:hover{background-position:right center;transform:translateY(-3px) scale(1.04);
+        box-shadow:0 14px 34px -8px rgba(181,23,255,.75),0 0 24px rgba(255,107,255,.35);}
+    .btn:hover::after{left:130%;}
+    .btn:active{transform:translateY(-1px) scale(.97);}
+    .btn-ghost{background:rgba(18,0,38,.5);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);box-shadow:0 4px 18px -6px rgba(0,0,0,.6);}
+    .btn-ghost:hover{background:rgba(40,0,80,.6);border-color:var(--pink);box-shadow:0 0 22px rgba(255,107,255,.35);}
+    .back-btn{position:fixed;top:20px;left:20px;z-index:99;padding:12px 22px;font-size:13px;}
+
+    /* ── CONTENT ── */
+    .content{position:relative;z-index:1;max-width:1100px;margin:0 auto;}
+
+    .hero{margin-top:64px;animation:fadeUp .9s cubic-bezier(.16,1,.3,1) both;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:none;}}
+    .badge{display:inline-flex;align-items:center;gap:10px;padding:9px 22px;border-radius:999px;background:var(--glass-bg);
+        border:1px solid var(--glass-stroke);backdrop-filter:blur(12px);font-size:12px;font-weight:700;letter-spacing:4px;
+        color:var(--text-soft);text-transform:uppercase;}
+    .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 8px var(--pink),0 0 16px var(--magenta);animation:dotPulse 2.2s ease-in-out infinite;}
+    @keyframes dotPulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.5);opacity:.6;}}
+    h1{margin-top:22px;font-size:clamp(40px,8vw,76px);font-weight:900;line-height:1.06;letter-spacing:1px;
+        background:linear-gradient(90deg,#ffd9ff 0%,var(--pink) 25%,var(--magenta) 50%,#8d5cff 75%,#ffd9ff 100%);background-size:200% auto;
+        -webkit-background-clip:text;background-clip:text;color:transparent;animation:textShimmer 7s linear infinite;
+        filter:drop-shadow(0 0 22px rgba(181,23,255,.45));}
+    @keyframes textShimmer{to{background-position:200% center;}}
+    .tagline{margin:20px auto 0;max-width:560px;font-size:14.5px;font-weight:500;line-height:1.8;color:var(--text-soft);}
+
+    /* ── SHIP ── */
+    .ship-stage{position:relative;width:280px;height:120px;margin:24px auto 6px;pointer-events:none;
+        filter:drop-shadow(0 0 14px rgba(255,255,255,.5)) drop-shadow(0 0 28px rgba(181,23,255,.6));}
+    .nasa-ship{position:relative;z-index:2;width:240px;margin:auto;transform:rotate(-8deg);}
+    .nasa-ship svg{width:100%;display:block;}
+    .fire-behind{position:absolute;z-index:1;left:-20px;top:44px;width:120px;height:40px;border-radius:50%;
+        background:radial-gradient(circle at 88% 50%, rgba(255,255,255,1) 0%, rgba(255,224,255,.95) 16%, rgba(255,107,255,.85) 38%, rgba(138,0,255,.55) 62%, transparent 100%);
+        filter:blur(7px);transform:rotate(-8deg);animation:firePulse .18s infinite alternate;}
+    @keyframes firePulse{from{transform:rotate(-8deg) scaleX(.85) scaleY(.82);opacity:.62;}to{transform:rotate(-8deg) scaleX(1.22) scaleY(1.05);opacity:1;}}
+
+    /* ── SECTION LABEL ── */
+    .section-label{display:inline-block;font-size:12px;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:rgba(233,201,255,.7);margin-bottom:26px;}
+    .section-label::before,.section-label::after{content:'──';color:rgba(181,23,255,.6);margin:0 12px;letter-spacing:0;}
+    .section{margin-top:90px;}
+
+    /* ── SKILL CARDS ── */
+    .skills-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;max-width:880px;margin:0 auto;}
+    .skill-card{position:relative;width:150px;padding:22px 18px;border-radius:18px;cursor:pointer;font-weight:800;font-size:15px;color:#fff;
+        background:var(--glass-bg);border:1px solid var(--glass-stroke);backdrop-filter:blur(12px);
+        transition:transform .35s cubic-bezier(.2,.9,.3,1.3),box-shadow .35s ease,border-color .35s ease;}
+    .skill-card::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;
+        background:linear-gradient(135deg,var(--pink),var(--violet) 50%,var(--ice));
+        -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);-webkit-mask-composite:xor;
+        mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);mask-composite:exclude;opacity:0;transition:opacity .4s ease;pointer-events:none;}
+    .skill-card:hover{transform:translateY(-6px) scale(1.04);box-shadow:0 18px 40px -14px rgba(140,20,255,.55);}
+    .skill-card:hover::before{opacity:1;}
+
+    /* ── TEACHER CARDS ── */
+    .youtube-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,320px));justify-content:center;gap:20px;max-width:1040px;margin:0 auto;}
+    .youtube-card{text-align:left;padding:26px;border-radius:22px;background:var(--glass-bg);border:1px solid var(--glass-stroke);
+        backdrop-filter:blur(12px);box-shadow:0 18px 40px -24px rgba(0,0,0,.9);transition:transform .4s,box-shadow .4s;}
+    .youtube-card:hover{transform:translateY(-8px);box-shadow:0 22px 50px -16px rgba(181,23,255,.5);}
+    .youtube-card h3{font-size:18px;margin-bottom:12px;background:linear-gradient(90deg,#ffd9ff,var(--pink),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent;}
+    .youtube-card p{color:var(--text-soft);font-size:12.5px;line-height:1.75;margin-bottom:20px;}
+    .youtube-card a{display:inline-block;padding:11px 20px;font-size:12px;}
+
+    /* ── MODAL ── */
+    .modal{display:none;position:fixed;inset:0;background:rgba(2,0,10,.78);backdrop-filter:blur(6px);justify-content:center;align-items:center;z-index:100;}
+    .modal.open{display:flex;animation:fadeUp .3s ease;}
+    .modal-content{width:90%;max-width:480px;padding:38px 34px;border-radius:26px;text-align:center;position:relative;
+        background:linear-gradient(160deg, rgba(30,8,55,.96), rgba(12,4,26,.96));border:1px solid rgba(255,107,255,.3);
+        box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(181,23,255,.25);}
+    .modal-content h2{font-size:22px;margin-bottom:6px;background:linear-gradient(90deg,#fff,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;}
+    .close{position:absolute;top:14px;right:20px;font-size:30px;cursor:pointer;color:var(--text-soft);transition:color .2s;}
+    .close:hover{color:#fff;}
+    .modal input{width:100%;padding:16px 18px;border:1px solid rgba(255,107,255,.3);outline:none;margin:22px 0;border-radius:14px;
+        background:rgba(255,255,255,.06);color:#fff;font-family:'Unbounded',sans-serif;font-size:14px;}
+    .modal input:focus{border-color:var(--magenta);box-shadow:0 0 0 3px rgba(200,0,255,.2);}
+    .search-btn{padding:13px 28px;font-size:13px;}
+
+    @media(max-width:768px){
+        h1{font-size:44px;}
+        .ship-stage{width:230px;height:104px;}
+        .nasa-ship{width:200px;}
+        .skill-card{width:130px;}
+    }
+</style>
+</head>
+<body>
+    <div class="space"><div class="nebula nebula1"></div><div class="nebula nebula2"></div></div>
+    <div class="blackhole">
+        <div class="bh-ambient"></div>
+        <div class="bh-tilt">
+            <div class="bh-disk back"><div class="bh-disk-color"></div><div class="bh-disk-streaks"></div></div>
+            <div class="bh-halo"></div><div class="bh-horizon"></div><div class="bh-photon"></div>
+            <div class="bh-disk front"><div class="bh-disk-color"></div><div class="bh-disk-streaks"></div></div>
+        </div>
+    </div>
+    <div class="stars" id="stars"></div>
+    <div class="vignette"></div>
+
+    <a href="noir-gurney.html" class="back-btn btn btn-ghost">← BACK</a>
+
+    <main class="content">
+        <section class="hero">
+            <div class="badge"><span class="dot"></span> Coding Guide</div>
+
+            <div class="ship-stage" aria-hidden="true">
+                <div class="fire-behind"></div>
+                <div class="nasa-ship">
+                    <svg viewBox="0 0 260 120" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="shipBody" x1="0" x2="1">
+                                <stop offset="0%" stop-color="#f7fbff"/><stop offset="55%" stop-color="#c9d5e8"/><stop offset="100%" stop-color="#7d8da8"/>
+                            </linearGradient>
+                            <linearGradient id="shipWing" x1="0" x2="1">
+                                <stop offset="0%" stop-color="#cfd9ea"/><stop offset="100%" stop-color="#6f7f9c"/>
+                            </linearGradient>
+                            <radialGradient id="windowGlow" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#ffd9ff"/><stop offset="100%" stop-color="#b517ff"/>
+                            </radialGradient>
+                        </defs>
+                        <path d="M30 66 C58 30, 126 16, 218 52 C232 58, 232 72, 218 78 C126 114, 58 102, 30 66Z" fill="url(#shipBody)"/>
+                        <path d="M92 74 L42 116 L150 88 Z" fill="url(#shipWing)"/>
+                        <path d="M100 48 L52 6 L158 38 Z" fill="url(#shipWing)"/>
+                        <path d="M34 55 L7 36 L20 66 L7 96 L34 77 Z" fill="#9aa8bf"/>
+                        <ellipse cx="178" cy="60" rx="34" ry="21" fill="#10172a" opacity="0.9"/>
+                        <ellipse cx="178" cy="60" rx="22" ry="13" fill="url(#windowGlow)"/>
+                        <rect x="72" y="52" width="64" height="18" rx="9" fill="#fff" opacity="0.95"/>
+                        <text x="84" y="66" font-size="15" font-family="Arial,sans-serif" font-weight="900" fill="#b517ff">NOIR</text>
+                        <circle cx="225" cy="60" r="8" fill="#222b3f"/>
+                    </svg>
+                </div>
+            </div>
+
+            <h1>Learn How<br>to Search</h1>
+            <p class="tagline">Pick a language, tell the void what you want to build, and launch straight into a focused tutorial search — then learn it for free with the best teachers on the web.</p>
+        </section>
+
+        <section class="section">
+            <span class="section-label">Pick a Language</span>
+            <div class="skills-grid">
+                <div class="skill-card" onclick="openModal('HTML')">HTML</div>
+                <div class="skill-card" onclick="openModal('CSS')">CSS</div>
+                <div class="skill-card" onclick="openModal('JavaScript')">JavaScript</div>
+                <div class="skill-card" onclick="openModal('Python')">Python</div>
+                <div class="skill-card" onclick="openModal('C++')">C++</div>
+                <div class="skill-card" onclick="openModal('Java')">Java</div>
+                <div class="skill-card" onclick="openModal('C#')">C#</div>
+                <div class="skill-card" onclick="openModal('SQL')">SQL</div>
+                <div class="skill-card" onclick="openModal('Rust')">Rust</div>
+                <div class="skill-card" onclick="openModal('Swift')">Swift</div>
+                <div class="skill-card" onclick="openModal('Kotlin')">Kotlin</div>
+                <div class="skill-card" onclick="openModal('TypeScript')">TypeScript</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <span class="section-label">Learn with Teachers</span>
+            <div class="youtube-grid">
+                <div class="youtube-card">
+                    <h3>freeCodeCamp</h3>
+                    <p>Massive beginner-friendly coding courses for web development, Python, AI and more.</p>
+                    <a class="btn" href="https://www.youtube.com/@freecodecamp" target="_blank">VISIT CHANNEL →</a>
+                </div>
+                <div class="youtube-card">
+                    <h3>Programming with Mosh</h3>
+                    <p>Clean and professional tutorials for beginners learning coding step by step.</p>
+                    <a class="btn" href="https://www.youtube.com/@programmingwithmosh" target="_blank">VISIT CHANNEL →</a>
+                </div>
+                <div class="youtube-card">
+                    <h3>The Net Ninja</h3>
+                    <p>Amazing playlists for JavaScript, React, Firebase, Node.js and modern web apps.</p>
+                    <a class="btn" href="https://www.youtube.com/@NetNinja" target="_blank">VISIT CHANNEL →</a>
+                </div>
+                <div class="youtube-card">
+                    <h3>Kevin Powell</h3>
+                    <p>One of the best CSS teachers for modern stylish websites and animations.</p>
+                    <a class="btn" href="https://www.youtube.com/@KevinPowell" target="_blank">VISIT CHANNEL →</a>
+                </div>
+                <div class="youtube-card">
+                    <h3>Bro Code</h3>
+                    <p>Fast and fun coding tutorials for Python, Java, C++, HTML, CSS and more.</p>
+                    <a class="btn" href="https://www.youtube.com/@BroCodez" target="_blank">VISIT CHANNEL →</a>
+                </div>
+                <div class="youtube-card">
+                    <h3>Traversy Media</h3>
+                    <p>Practical real-world web development tutorials and projects.</p>
+                    <a class="btn" href="https://www.youtube.com/@TraversyMedia" target="_blank">VISIT CHANNEL →</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">×</span>
+            <h2 id="modalTitle">SEARCH</h2>
+            <input type="text" id="searchInput" placeholder="Type what you want to learn...">
+            <button class="btn search-btn" onclick="searchGoogle()">🔭 SEARCH</button>
+        </div>
+    </div>
+
+<script>
+    /* ── starfield ── */
+    (function(){
+        const c=document.getElementById('stars');let h='';
+        for(let i=0;i<130;i++){const s=(Math.random()*2.4+1);
+            h+=`<div class="star" style="left:${Math.random()*100}vw;top:${Math.random()*100}vh;width:${s}px;height:${s}px;animation-duration:${2.5+Math.random()*5}s;animation-delay:-${Math.random()*5}s"></div>`;}
+        c.innerHTML=h;
+    })();
+
+    /* ── modal search ── */
+    const modal=document.getElementById('modal');
+    const modalTitle=document.getElementById('modalTitle');
+    const searchInput=document.getElementById('searchInput');
+    let currentSkill='';
+    function openModal(skill){currentSkill=skill;modal.classList.add('open');modalTitle.textContent='SEARCH '+skill;searchInput.value='';setTimeout(()=>searchInput.focus(),60);}
+    function closeModal(){modal.classList.remove('open');}
+    function searchGoogle(){const t=searchInput.value.trim();if(!t)return;
+        window.open('https://www.google.com/search?q='+encodeURIComponent(currentSkill+' '+t+' tutorial for beginners'),'_blank');}
+    searchInput.addEventListener('keypress',e=>{if(e.key==='Enter')searchGoogle();});
+    window.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+    window.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+</script>
+</body>
+</html>

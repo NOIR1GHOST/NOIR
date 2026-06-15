@@ -1,0 +1,743 @@
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - D4VD Mystery</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+
+    overflow:hidden;
+
+    font-family:'Unbounded',sans-serif;
+
+    color:white;
+
+    text-align:center;
+
+    padding:40px 20px;
+
+    background:
+    radial-gradient(circle at top right,
+    #6b00b3 0%,
+    #3b0066 15%,
+    #12001e 40%,
+    #05000f 70%,
+    #000000 100%);
+}
+
+/* =========================================
+   LOGIN BOX
+========================================= */
+
+.form-container{
+    max-width:400px;
+
+    margin:auto;
+
+    padding:40px;
+
+    background:rgba(255,255,255,0.05);
+
+    border-radius:30px;
+
+    backdrop-filter:blur(10px);
+
+    border:1px solid rgba(255,255,255,0.1);
+
+    position:relative;
+
+    z-index:10;
+
+    transition:opacity 1.5s ease;
+}
+
+h1{
+    color:#e6b8ff;
+
+    margin-bottom:30px;
+
+    font-size:32px;
+}
+
+input{
+    width:100%;
+
+    padding:15px;
+
+    margin-bottom:20px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:#0d0018;
+
+    color:white;
+
+    outline:none;
+
+    font-family:'Unbounded',sans-serif;
+}
+
+input:focus{
+    box-shadow:
+    0 0 15px rgba(181,23,255,0.8);
+}
+
+button{
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:15px;
+
+    cursor:pointer;
+
+    color:white;
+
+    font-weight:700;
+
+    font-family:'Unbounded',sans-serif;
+
+    background:
+    linear-gradient(45deg,#6a00ff,#b517ff);
+
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+
+    box-shadow:
+    0 0 25px rgba(181,23,255,0.7);
+}
+
+/* =========================================
+   AFTER LOGIN
+========================================= */
+
+.nav-links{
+    display:none;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    position:absolute;
+
+    top:50%;
+
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    gap:50px;
+
+    width:100%;
+
+    opacity:0;
+
+    transition:opacity 2s ease;
+
+    z-index:10;
+}
+
+.nav-links h2{
+    font-size:30px;
+
+    color:#e6b8ff;
+
+    text-shadow:
+    0 0 25px rgba(230,184,255,0.6);
+}
+
+/* CENTERED BUTTON */
+
+.video-action-button{
+    width:320px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin:auto;
+
+    padding:18px 30px;
+
+    border:none;
+
+    border-radius:20px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    font-weight:700;
+
+    color:white;
+
+    background:
+    linear-gradient(45deg,#b517ff,#ff007f);
+
+    transition:0.4s;
+
+    box-shadow:
+    0 0 20px rgba(255,0,127,0.4);
+}
+
+.video-action-button:hover{
+    transform:scale(1.08);
+
+    box-shadow:
+    0 0 35px rgba(255,0,127,0.8);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer{
+    position:fixed;
+
+    bottom:20px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    color:#e8c4ff;
+
+    font-size:18px;
+
+    z-index:20;
+
+    text-shadow:
+    0 0 10px rgba(232,196,255,0.9),
+    0 0 20px rgba(181,23,255,0.6),
+    0 0 30px rgba(106,0,255,0.4);
+}
+
+/* =========================================
+   BLACK HOLE
+========================================= */
+
+.black-hole{
+    position:fixed;
+
+    top:50%;
+    left:50%;
+
+    width:750px;
+    height:750px;
+
+    transform:translate(-50%,-50%);
+
+    border-radius:50%;
+
+    opacity:0;
+
+    transition:opacity 2s ease;
+
+    pointer-events:none;
+
+    z-index:1;
+}
+
+/* SPINNING VORTEX */
+
+.black-hole::before{
+    content:"";
+
+    position:absolute;
+
+    inset:-120px;
+
+    border-radius:50%;
+
+    background:
+    repeating-conic-gradient(
+        from 0deg,
+        rgba(255,0,255,0.0) 0deg,
+        rgba(181,23,255,0.15) 15deg,
+        rgba(106,0,255,0.95) 35deg,
+        rgba(255,0,255,0.35) 55deg,
+        rgba(20,0,40,1) 75deg,
+        rgba(181,23,255,0.1) 95deg,
+        rgba(255,0,255,0.0) 120deg
+    );
+
+    filter:blur(10px);
+
+    animation:
+    blackHoleSpin 1.8s linear infinite,
+    blackHolePulse 3s ease-in-out infinite;
+
+    box-shadow:
+    0 0 120px rgba(106,0,255,1),
+    0 0 220px rgba(181,23,255,0.8),
+    0 0 320px rgba(255,0,255,0.45);
+}
+
+/* CENTER VOID */
+
+.black-hole::after{
+    content:"";
+
+    position:absolute;
+
+    inset:130px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(circle,
+    #000000 0%,
+    #020003 45%,
+    #090012 75%,
+    transparent 100%);
+
+    box-shadow:
+    inset 0 0 150px #000000,
+    0 0 80px rgba(106,0,255,0.4);
+}
+
+/* =========================================
+   PARTICLES
+========================================= */
+
+.black-hole-particles{
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+    z-index:2;
+
+    opacity:0;
+
+    transition:opacity 2s ease;
+}
+
+.black-hole-particles span{
+    position:absolute;
+
+    width:4px;
+    height:150px;
+
+    top:50%;
+    left:50%;
+
+    border-radius:999px;
+
+    background:
+    linear-gradient(
+        to bottom,
+        rgba(255,255,255,0),
+        rgba(181,23,255,0.9),
+        rgba(255,255,255,1)
+    );
+
+    animation:suckIn 2.4s linear infinite;
+}
+
+.black-hole-particles span:nth-child(1){--r:0deg;animation-delay:0s;}
+.black-hole-particles span:nth-child(2){--r:45deg;animation-delay:0.3s;}
+.black-hole-particles span:nth-child(3){--r:90deg;animation-delay:0.6s;}
+.black-hole-particles span:nth-child(4){--r:135deg;animation-delay:0.9s;}
+.black-hole-particles span:nth-child(5){--r:180deg;animation-delay:1.2s;}
+.black-hole-particles span:nth-child(6){--r:225deg;animation-delay:1.5s;}
+.black-hole-particles span:nth-child(7){--r:270deg;animation-delay:1.8s;}
+.black-hole-particles span:nth-child(8){--r:315deg;animation-delay:2.1s;}
+
+/* =========================================
+   NASA SATELLITE
+========================================= */
+
+.space-debris-container{
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+    z-index:3;
+}
+
+.space-debris{
+    position:absolute;
+
+    right:-350px;
+
+    top:50%;
+
+    width:220px;
+
+    height:90px;
+
+    animation:
+    nasaSucked 18s linear forwards;
+
+    transform-origin:center;
+
+    filter:
+    drop-shadow(0 0 25px rgba(181,23,255,0.9));
+}
+
+/* MAIN BODY */
+
+.space-debris::before{
+    content:"";
+
+    position:absolute;
+
+    left:70px;
+
+    top:20px;
+
+    width:80px;
+
+    height:50px;
+
+    border-radius:12px;
+
+    background:
+    linear-gradient(
+        45deg,
+        #9aa4b2,
+        #d8e1ea,
+        #6f7c8a
+    );
+
+    box-shadow:
+    0 0 15px rgba(255,255,255,0.5);
+}
+
+/* SOLAR PANELS */
+
+.space-debris::after{
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    top:10px;
+
+    width:220px;
+
+    height:70px;
+
+    background:
+    linear-gradient(
+        to right,
+
+        #17253d 0%,
+        #2e5cff 15%,
+        #7db7ff 25%,
+        transparent 25%,
+
+        transparent 35%,
+        #17253d 35%,
+        #2e5cff 50%,
+        #7db7ff 60%,
+        transparent 60%,
+
+        transparent 70%,
+        #17253d 70%,
+        #2e5cff 85%,
+        #7db7ff 100%
+    );
+
+    border-radius:8px;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes blackHoleSpin{
+
+    from{
+        transform:rotate(0deg) scale(1);
+    }
+
+    50%{
+        transform:rotate(180deg) scale(1.05);
+    }
+
+    to{
+        transform:rotate(360deg) scale(1);
+    }
+}
+
+@keyframes blackHolePulse{
+
+    0%{
+        opacity:0.9;
+    }
+
+    50%{
+        opacity:1;
+    }
+
+    100%{
+        opacity:0.9;
+    }
+}
+
+@keyframes suckIn{
+
+    0%{
+        opacity:0;
+
+        transform:
+        rotate(var(--r))
+        translateY(-900px)
+        scale(1);
+    }
+
+    15%{
+        opacity:1;
+    }
+
+    100%{
+        opacity:0;
+
+        transform:
+        rotate(var(--r))
+        translateY(0px)
+        scale(0.05);
+    }
+}
+
+@keyframes nasaSucked{
+
+    0%{
+        right:-350px;
+
+        transform:
+        rotate(0deg)
+        scale(1);
+
+        opacity:1;
+    }
+
+    30%{
+        transform:
+        rotate(120deg)
+        scale(0.9);
+    }
+
+    60%{
+        right:20%;
+
+        transform:
+        rotate(260deg)
+        scale(0.5);
+    }
+
+    100%{
+        right:50%;
+
+        transform:
+        translate(50%,-50%)
+        rotate(1080deg)
+        scale(0.02);
+
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="black-hole" id="blackHole"></div>
+
+<div class="black-hole-particles" id="particles">
+
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+
+</div>
+
+<div class="space-debris-container" id="spaceDebrisContainer"></div>
+
+<div class="form-container" id="loginFormContainer">
+
+    <h1>SIGN IN</h1>
+
+    <form id="loginForm">
+
+        <input type="email" id="userEmail" placeholder="Email Address" required="">
+
+        <input type="password" id="userPassword" placeholder="Password" required="">
+
+        <button type="submit">
+            LOGIN
+        </button>
+
+    </form>
+
+</div>
+
+<div class="nav-links" id="navLinks">
+
+    <h2>
+        Welcome,
+        <span id="userNameDisplay"></span>!
+    </h2>
+
+    <button class="video-action-button" id="mediaGatewayLinkButton">
+
+        A GIFT
+
+    </button>
+
+</div>
+
+<div class="footer">
+    © 2026 NOIR SEKINA. All rights reserved.
+</div>
+
+<script>
+
+document.addEventListener("DOMContentLoaded",function(){
+
+    const loginForm =
+    document.getElementById("loginForm");
+
+    const loginFormContainer =
+    document.getElementById("loginFormContainer");
+
+    const navLinks =
+    document.getElementById("navLinks");
+
+    const userNameDisplay =
+    document.getElementById("userNameDisplay");
+
+    const userEmailInput =
+    document.getElementById("userEmail");
+
+    const mediaGatewayLinkButton =
+    document.getElementById("mediaGatewayLinkButton");
+
+    const blackHole =
+    document.getElementById("blackHole");
+
+    const particles =
+    document.getElementById("particles");
+
+    const spaceDebrisContainer =
+    document.getElementById("spaceDebrisContainer");
+
+    loginForm.addEventListener("submit",function(e){
+
+        e.preventDefault();
+
+        const email =
+        userEmailInput.value;
+
+        const password =
+        document.getElementById("userPassword").value;
+
+        if(email && password){
+
+            loginFormContainer.style.opacity = "0";
+
+            const extractedName =
+            email.split("@")[0];
+
+            setTimeout(function(){
+
+                loginFormContainer.style.display = "none";
+
+                navLinks.style.display = "flex";
+
+                blackHole.style.opacity = "1";
+
+                particles.style.opacity = "1";
+
+                navLinks.style.opacity = "1";
+
+                userNameDisplay.textContent =
+                extractedName;
+
+                /* EVERY 10 MINUTES */
+
+                setInterval(function(){
+
+                    createSpaceDebris();
+
+                },600000);
+
+            },1500);
+
+        }else{
+
+            alert("Please enter both email and password.");
+
+        }
+
+    });
+
+    mediaGatewayLinkButton.addEventListener("click",function(){
+
+        window.location.href =
+        "https://youtu.be/lnc7W9rTFxs?si=Ul0fHqwZnyVR5vIB";
+
+    });
+
+    function createSpaceDebris(){
+
+        const debris =
+        document.createElement("div");
+
+        debris.classList.add("space-debris");
+
+        debris.style.top =
+        (Math.random() * 60 + 20) + "%";
+
+        spaceDebrisContainer.appendChild(debris);
+
+        setTimeout(function(){
+
+            debris.remove();
+
+        },18000);
+    }
+
+});
+
+</script>
+
+
+</body></html>
