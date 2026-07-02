@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLADE RUNNER 2049 — Hologram Background</title>
+<!--
+    ═══════════════════════════════════════════════════════════════
+    BLADE RUNNER 2049 HOLOGRAM BACKGROUND
+    ═══════════════════════════════════════════════════════════════
+    HOW TO USE ON YOUR OWN PAGE:
+    Copy everything between the two markers:
+
+        <!── BR2049 BG : COPY FROM HERE ──>
+        ...
+        <!── BR2049 BG : COPY TO HERE ──>
+
+    and paste it right after your <body> tag.
+    It sits behind everything (z-index:-1) and ignores clicks,
+    so your page content works exactly as before.
+    ═══════════════════════════════════════════════════════════════
+-->
+<style>
+    /* demo page styles only (not part of the background) */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+        min-height:100vh;
+        font-family:'Unbounded', sans-serif;
+        color:#fff;
+        display:flex; align-items:center; justify-content:flex-end;
+        padding:8vh 8vw;
+        background:#020008;
+    }
+    .demo-content { text-align:right; }
+    .demo-content h1 {
+        font-size:clamp(2rem,6vw,5rem);
+        letter-spacing:.35em;
+        color:#ffe6fb;
+        text-shadow:0 0 18px rgba(255,107,255,.9), 0 0 60px rgba(181,23,255,.6);
+    }
+    .demo-content p {
+        margin-top:1.2rem; letter-spacing:.5em; font-size:.8rem; color:#9be8ff;
+        text-shadow:0 0 12px rgba(155,232,255,.8);
+    }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ═══════════════ BR2049 BG : COPY FROM HERE ═══════════════ -->
+<div id="br2049-bg" aria-hidden="true">
+    <canvas class="br-city"></canvas>
+    <div class="br-glow-left"></div>
+    <div class="br-fog br-fog-a"></div>
+    <div class="br-holo">
+        <svg viewBox="0 0 900 900" preserveAspectRatio="xMidYMax meet">
+            <defs>
+                <linearGradient id="brHair" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0"   stop-color="#8fe3ff"/>
+                    <stop offset=".45" stop-color="#4f7dff"/>
+                    <stop offset="1"   stop-color="#8a2bff"/>
+                </linearGradient>
+                <linearGradient id="brSkin" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#ffc4e2"/>
+                    <stop offset="1" stop-color="#ff5fae"/>
+                </linearGradient>
+                <linearGradient id="brTop" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#fff0fa"/>
+                    <stop offset="1" stop-color="#ffa8dc"/>
+                </linearGradient>
+                <linearGradient id="brPants" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#c49aff"/>
+                    <stop offset="1" stop-color="#5c35c9"/>
+                </linearGradient>
+                <filter id="brGlow" x="-40%" y="-40%" width="180%" height="180%">
+                    <feGaussianBlur stdDeviation="7" result="b"/>
+                    <feMerge>
+                        <feMergeNode in="b"/><feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                </filter>
+                <filter id="brSoft" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="3" result="b"/>
+                    <feMerge>
+                        <feMergeNode in="b"/><feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                </filter>
+            </defs>
+
+            <!-- ground reflection -->
+            <ellipse cx="530" cy="874" rx="330" ry="18" fill="#ff5fd0" opacity=".18" filter="url(#brGlow)"/>
+
+            <!-- holographic marble steps (ascending right, like the photo) -->
+            <g filter="url(#brSoft)">
+                <path d="M320,870 L320,778 L450,778 L450,686 L580,686 L580,594 L710,594 L710,502 L900,502 L900,870 Z"
+                      fill="rgba(255,95,208,0.12)" stroke="rgba(255,95,208,0.55)" stroke-width="2"/>
+                <path d="M320,778 L450,778" stroke="#9be8ff" stroke-width="3.5" opacity=".9"/>
+                <path d="M450,686 L580,686" stroke="#9be8ff" stroke-width="3.5" opacity=".9"/>
+                <path d="M580,594 L710,594" stroke="#9be8ff" stroke-width="3.5" opacity=".9"/>
+                <path d="M710,502 L900,502" stroke="#9be8ff" stroke-width="3.5" opacity=".9"/>
+                <path d="M40,870 L900,870" stroke="rgba(155,232,255,.5)" stroke-width="2.5"/>
+                <!-- handrail like the photo -->
+                <path d="M360,740 L880,400" stroke="rgba(155,232,255,.65)" stroke-width="7" stroke-linecap="round"/>
+            </g>
+
+            <!-- THE GIRL -->
+            <g class="br-girl" filter="url(#brGlow)">
+                <!-- hair : big soft mass falling behind the body -->
+                <path d="M521,288 C460,290 434,338 432,398 C430,478 426,560 420,640
+                         C420,670 444,682 466,674 C520,658 562,660 600,672
+                         C622,678 638,664 636,636 C632,560 626,470 614,392
+                         C606,330 576,288 521,288 Z"
+                      fill="url(#brHair)" opacity=".95"/>
+                <!-- hair : back crown -->
+                <ellipse cx="521" cy="350" rx="62" ry="70" fill="url(#brHair)" opacity=".95"/>
+                <!-- hair : long left fall (in front of shoulder) -->
+                <path d="M462,326 C444,400 442,500 424,600 C414,650 426,692 450,690
+                         C476,688 480,630 482,570 C484,500 486,410 488,356 Z"
+                      fill="url(#brHair)" opacity=".95"/>
+                <!-- hair : right fall (front of shoulder) -->
+                <path d="M584,332 C600,410 608,500 618,565 C624,610 610,646 588,642
+                         C568,638 562,588 560,540 C556,470 556,395 558,352 Z"
+                      fill="url(#brHair)" opacity=".95"/>
+                <!-- hair shine strands -->
+                <path d="M458,360 C450,440 448,520 436,616" stroke="#bdeaff" stroke-width="3" fill="none" opacity=".45"/>
+                <path d="M596,370 C604,440 608,510 612,575" stroke="#bdeaff" stroke-width="3" fill="none" opacity=".45"/>
+                <path d="M436,400 C434,470 430,550 424,620" stroke="#7fb4ff" stroke-width="2.5" fill="none" opacity=".4"/>
+
+                <!-- neck + chest skin -->
+                <path d="M503,405 L500,458 C510,468 534,468 544,458 L540,405 Z" fill="url(#brSkin)"/>
+                <path d="M488,452 C498,472 546,472 556,452 L556,478 L488,478 Z" fill="url(#brSkin)"/>
+
+                <!-- face -->
+                <g transform="rotate(6 521 362)">
+                    <ellipse cx="521" cy="362" rx="44" ry="54" fill="url(#brSkin)"/>
+                    <!-- brows -->
+                    <path d="M492,342 q13,-7 26,-2" stroke="#8a1458" stroke-width="4" fill="none" stroke-linecap="round"/>
+                    <path d="M534,340 q11,-5 22,2" stroke="#8a1458" stroke-width="4" fill="none" stroke-linecap="round"/>
+                    <!-- eyes -->
+                    <path d="M494,358 q11,-8 23,0 q-11,8 -23,0 Z" fill="#5c0a3c"/>
+                    <path d="M534,357 q11,-8 22,1 q-11,7 -22,-1 Z" fill="#5c0a3c"/>
+                    <circle cx="506" cy="357" r="2" fill="#ffe6fb"/>
+                    <circle cx="545" cy="356" r="2" fill="#ffe6fb"/>
+                    <!-- lips -->
+                    <path d="M506,392 q11,7 22,0 q-10,12 -22,0 Z" fill="#d61f7c"/>
+                </g>
+                <!-- middle-part hair framing the face, forehead visible -->
+                <path d="M521,306 C494,307 476,318 466,344 C462,356 460,372 458,390
+                         C462,362 472,338 490,328 C476,352 470,382 468,412
+                         C476,372 490,342 508,332 C512,329 516,327 521,326 Z"
+                      fill="url(#brHair)"/>
+                <path d="M521,306 C548,307 566,318 576,344 C580,356 582,372 584,390
+                         C580,362 570,338 552,328 C566,352 572,382 574,412
+                         C566,372 552,342 534,332 C530,329 526,327 521,326 Z"
+                      fill="url(#brHair)"/>
+
+                <!-- torso / silk top -->
+                <path d="M455,468 C470,458 500,452 521,452 C544,452 572,458 584,468
+                         C592,512 588,558 582,602 C580,630 578,652 578,666
+                         L462,666 C460,644 456,614 452,586 C448,546 450,506 455,468 Z"
+                      fill="url(#brTop)" opacity=".96"/>
+                <path d="M470,470 C490,486 552,486 570,470" stroke="#ff7cc4" stroke-width="3" fill="none" opacity=".7"/>
+
+                <!-- lap / thighs -->
+                <path d="M440,644 L622,644 C634,650 638,668 632,680 L434,680 C426,668 430,650 440,644 Z"
+                      fill="url(#brPants)"/>
+
+                <!-- left arm draped across the knees (like the photo) -->
+                <path d="M452,472 C438,502 432,542 430,578 L456,588 C460,550 466,514 476,484 Z"
+                      fill="url(#brSkin)"/>
+                <path d="M430,575 C462,612 522,634 582,642 L588,664 C520,662 452,638 426,602 Z"
+                      fill="url(#brSkin)"/>
+                <ellipse cx="590" cy="655" rx="17" ry="11" fill="url(#brSkin)"/>
+                <!-- little gold bracelet -->
+                <path d="M556,640 L568,647" stroke="#ffd98a" stroke-width="4" stroke-linecap="round"/>
+
+                <!-- right arm : elbow on knee, hand on cheek -->
+                <path d="M560,466 C588,474 602,502 610,542 C616,576 620,606 622,630 L592,640
+                         C586,602 578,542 558,500 Z" fill="url(#brSkin)"/>
+                <path d="M622,632 C618,560 608,480 592,424 C586,402 578,390 568,384
+                         L552,400 C562,434 574,504 582,564 C586,596 590,618 594,640 Z"
+                      fill="url(#brSkin)"/>
+                <!-- hand resting on the cheek -->
+                <g transform="rotate(-16 563 402)">
+                    <ellipse cx="563" cy="402" rx="15" ry="24" fill="url(#brSkin)"/>
+                </g>
+                <path d="M556,386 L552,370 M565,384 L563,366 M573,388 L576,370"
+                      stroke="url(#brSkin)" stroke-width="8" stroke-linecap="round"/>
+
+                <!-- wide-leg trousers draping to the floor -->
+                <path d="M448,676 C438,732 424,800 420,858 L540,858 C536,792 532,726 528,678 Z"
+                      fill="url(#brPants)"/>
+                <path d="M552,678 C552,738 550,802 556,860 L668,860 C666,790 646,718 628,676 Z"
+                      fill="url(#brPants)"/>
+                <!-- fabric folds -->
+                <g stroke="#3d2090" stroke-width="3" opacity=".5" fill="none">
+                    <path d="M470,690 C462,744 452,800 448,850"/>
+                    <path d="M506,692 C502,746 498,802 498,850"/>
+                    <path d="M584,694 C586,748 590,802 594,852"/>
+                    <path d="M622,690 C628,744 636,800 642,852"/>
+                </g>
+                <!-- shoes -->
+                <ellipse cx="462" cy="858" rx="21" ry="8" fill="#fff0fa"/>
+                <ellipse cx="602" cy="860" rx="21" ry="8" fill="#fff0fa"/>
+            </g>
+        </svg>
+    </div>
+    <div class="br-fog br-fog-b"></div>
+    <!-- silhouette watching the hologram, like K in 2049 -->
+    <svg class="br-watcher" viewBox="0 0 300 300" preserveAspectRatio="xMidYMax meet">
+        <g>
+            <path d="M150,64 a17,19 0 1,1 .1,0 Z" fill="#04010c"/>
+            <path d="M150,78 C128,80 114,92 108,112 C100,140 96,190 98,246
+                     C102,262 118,268 128,266 L126,296 L146,296 L147,236 L153,236 L154,296 L174,296
+                     L172,266 C182,268 198,262 202,246 C204,190 200,140 192,112 C186,92 172,80 150,78 Z"
+                  fill="#04010c"/>
+            <!-- pink rim-light from the hologram -->
+            <path d="M108,112 C100,140 96,190 98,246" stroke="rgba(255,95,208,.8)" stroke-width="3" fill="none"/>
+        </g>
+    </svg>
+    <div class="br-railing"></div>
+    <canvas class="br-rain"></canvas>
+    <div class="br-scanlines"></div>
+    <div class="br-vignette"></div>
+</div>
+
+<style>
+    /* ═══════════ BLADE RUNNER 2049 BACKGROUND ═══════════ */
+    #br2049-bg {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        overflow: hidden;
+        pointer-events: none;
+        background:
+            radial-gradient(120% 90% at 20% 100%, rgba(255,40,170,.28), transparent 55%),
+            radial-gradient(100% 80% at 85% 90%, rgba(60,20,160,.35), transparent 60%),
+            linear-gradient(180deg, #030014 0%, #10022e 40%, #2e0850 72%, #5c1160 100%);
+    }
+    #br2049-bg > * { position: absolute; }
+
+    .br-city  { inset: 0; width: 100%; height: 100%; z-index: 1; }
+
+    .br-glow-left {
+        left: -18%; bottom: -25%;
+        width: 75%; height: 110%;
+        z-index: 2;
+        background: radial-gradient(closest-side, rgba(255,60,190,.34), rgba(255,60,190,.12) 55%, transparent 75%);
+        filter: blur(10px);
+    }
+
+    .br-holo {
+        left: 1%; bottom: 0;
+        height: 96%;
+        aspect-ratio: 1 / 1;
+        max-width: 96vw;
+        z-index: 3;
+        filter: drop-shadow(-5px 0 14px rgba(0,229,255,.35))
+                drop-shadow(5px 0 16px rgba(255,0,150,.4));
+        animation: brFlicker 7s infinite steps(1, end);
+    }
+    .br-holo svg { width: 100%; height: 100%; display: block; }
+
+    @keyframes brFlicker {
+        0%,100% { opacity: .96; }
+        7%      { opacity: .82; }
+        8%      { opacity: .97; }
+        23%     { opacity: .90; }
+        24%     { opacity: .97; transform: translateX(0); }
+        41%     { opacity: .78; transform: translateX(-3px) skewX(.6deg); }
+        42%     { opacity: .97; transform: translateX(0) skewX(0); }
+        63%     { opacity: .88; }
+        64%     { opacity: .96; }
+        81%     { opacity: .70; transform: translateX(3px); }
+        82.5%   { opacity: .96; transform: translateX(0); }
+    }
+
+    .br-fog {
+        width: 130%; height: 60%;
+        z-index: 4;
+        filter: blur(46px);
+        opacity: .55;
+    }
+    .br-fog-a {
+        left: -20%; bottom: -12%;
+        background: radial-gradient(50% 60% at 30% 70%, rgba(190,60,255,.35), transparent 70%),
+                    radial-gradient(40% 50% at 75% 60%, rgba(255,80,200,.25), transparent 70%);
+        animation: brFogDrift 44s ease-in-out infinite alternate;
+    }
+    .br-fog-b {
+        left: -5%; bottom: -20%;
+        background: radial-gradient(45% 55% at 60% 70%, rgba(90,140,255,.22), transparent 70%),
+                    radial-gradient(35% 45% at 25% 60%, rgba(255,60,190,.18), transparent 70%);
+        animation: brFogDrift 58s ease-in-out infinite alternate-reverse;
+        z-index: 5;
+    }
+    @keyframes brFogDrift {
+        from { transform: translateX(-4%) translateY(0); }
+        to   { transform: translateX(6%)  translateY(-3%); }
+    }
+
+    .br-watcher {
+        right: 7%; bottom: 4.5%;
+        height: 34%;
+        z-index: 6;
+    }
+
+    .br-railing {
+        left: 0; right: 0; bottom: 3.2%;
+        height: 8%;
+        z-index: 5;
+        border-top: 3px solid rgba(20,8,40,.95);
+        box-shadow: 0 -2px 10px rgba(255,95,208,.45);
+        background:
+            repeating-linear-gradient(90deg,
+                transparent 0, transparent 118px,
+                rgba(15,5,35,.95) 118px, rgba(15,5,35,.95) 124px);
+    }
+    .br-railing::after {
+        content: "";
+        position: absolute;
+        left: 0; right: 0; top: 42%;
+        height: 4px;
+        background: rgba(18,7,38,.95);
+        box-shadow: 0 -1px 8px rgba(155,232,255,.25);
+    }
+
+    .br-rain { inset: 0; width: 100%; height: 100%; z-index: 7; }
+
+    .br-scanlines {
+        inset: 0;
+        z-index: 8;
+        background: repeating-linear-gradient(180deg,
+            rgba(0,0,0,0) 0px, rgba(0,0,0,0) 3px,
+            rgba(10,0,30,.16) 3px, rgba(10,0,30,.16) 4px);
+        mix-blend-mode: multiply;
+    }
+
+    .br-vignette {
+        inset: 0;
+        z-index: 9;
+        background: radial-gradient(120% 100% at 50% 45%, transparent 55%, rgba(2,0,10,.7) 100%);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .br-holo, .br-fog { animation: none !important; }
+    }
+</style>
+
+<script>
+(function () {
+    var bg = document.getElementById('br2049-bg');
+    var cityCv = bg.querySelector('.br-city');
+    var rainCv = bg.querySelector('.br-rain');
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function sizeCanvas(cv) {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cv.width  = Math.floor(innerWidth * dpr);
+        cv.height = Math.floor(innerHeight * dpr);
+        cv.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    /* ── neon city skyline, painted once ── */
+    function paintCity() {
+        sizeCanvas(cityCv);
+        var ctx = cityCv.getContext('2d');
+        var W = innerWidth, H = innerHeight;
+        ctx.clearRect(0, 0, W, H);
+
+        // far layer : hazy megastructures
+        var x = -40;
+        while (x < W + 60) {
+            var bw = 60 + Math.random() * 130;
+            var bh = H * (0.35 + Math.random() * 0.35);
+            ctx.fillStyle = 'rgba(38,12,80,0.55)';
+            ctx.fillRect(x, H - bh, bw, bh);
+            x += bw + 6;
+        }
+
+        // near layer : dark towers with lit windows + neon signs
+        var neon = ['#ff4fc8', '#00e5ff', '#b46bff', '#ff9a3d'];
+        x = -30;
+        while (x < W + 60) {
+            var w2 = 45 + Math.random() * 110;
+            var h2 = H * (0.18 + Math.random() * 0.42);
+            var top = H - h2;
+            var g = ctx.createLinearGradient(0, top, 0, H);
+            g.addColorStop(0, '#0c0420');
+            g.addColorStop(1, '#170a30');
+            ctx.fillStyle = g;
+            ctx.fillRect(x, top, w2, h2);
+
+            // windows
+            for (var wy = top + 14; wy < H - 12; wy += 13) {
+                for (var wx = x + 7; wx < x + w2 - 8; wx += 12) {
+                    if (Math.random() < 0.28) {
+                        var c = neon[(Math.random() * neon.length) | 0];
+                        ctx.globalAlpha = 0.25 + Math.random() * 0.55;
+                        ctx.fillStyle = c;
+                        ctx.fillRect(wx, wy, 4, 6);
+                    }
+                }
+            }
+            ctx.globalAlpha = 1;
+
+            // occasional vertical neon sign
+            if (Math.random() < 0.3 && h2 > H * 0.28) {
+                var sc = neon[(Math.random() * neon.length) | 0];
+                var sx = x + 6 + Math.random() * (w2 - 18);
+                var sh = 40 + Math.random() * 110;
+                ctx.shadowColor = sc;
+                ctx.shadowBlur = 14;
+                ctx.fillStyle = sc;
+                ctx.fillRect(sx, top + 18, 6, sh);
+                ctx.shadowBlur = 0;
+            }
+
+            // antenna
+            if (Math.random() < 0.35) {
+                ctx.strokeStyle = 'rgba(120,60,200,.8)';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(x + w2 / 2, top);
+                ctx.lineTo(x + w2 / 2, top - 12 - Math.random() * 26);
+                ctx.stroke();
+                ctx.fillStyle = '#ff3d6e';
+                ctx.beginPath();
+                ctx.arc(x + w2 / 2, top - 14 - Math.random() * 22, 2.2, 0, 7);
+                ctx.fill();
+            }
+            x += w2 + 4;
+        }
+
+        // spinner (flying car) lights drifting far away
+        for (var i = 0; i < 7; i++) {
+            ctx.fillStyle = Math.random() < 0.5 ? 'rgba(255,120,200,.9)' : 'rgba(140,220,255,.9)';
+            ctx.shadowColor = ctx.fillStyle;
+            ctx.shadowBlur = 8;
+            ctx.beginPath();
+            ctx.arc(Math.random() * W, H * (0.1 + Math.random() * 0.3), 1.6, 0, 7);
+            ctx.fill();
+        }
+        ctx.shadowBlur = 0;
+    }
+
+    /* ── rain ── */
+    var drops = [];
+    function initRain() {
+        sizeCanvas(rainCv);
+        var n = Math.floor(innerWidth / 9);
+        drops = [];
+        for (var i = 0; i < n; i++) {
+            drops.push({
+                x: Math.random() * innerWidth,
+                y: Math.random() * innerHeight,
+                len: 14 + Math.random() * 22,
+                spd: 620 + Math.random() * 900,
+                w: 0.6 + Math.random() * 1.1,
+                pink: Math.random() < 0.18
+            });
+        }
+    }
+
+    var last = performance.now();
+    function rainLoop(now) {
+        var dt = Math.min((now - last) / 1000, 0.05);
+        last = now;
+        var ctx = rainCv.getContext('2d');
+        ctx.clearRect(0, 0, innerWidth, innerHeight);
+        var slant = 0.14;
+        for (var i = 0; i < drops.length; i++) {
+            var d = drops[i];
+            d.y += d.spd * dt;
+            d.x += d.spd * dt * slant;
+            if (d.y > innerHeight + 30) {
+                d.y = -30 - Math.random() * 60;
+                d.x = Math.random() * innerWidth;
+            }
+            ctx.strokeStyle = d.pink
+                ? 'rgba(255,150,220,0.34)'
+                : 'rgba(190,180,255,0.26)';
+            ctx.lineWidth = d.w;
+            ctx.beginPath();
+            ctx.moveTo(d.x, d.y);
+            ctx.lineTo(d.x - d.len * slant, d.y - d.len);
+            ctx.stroke();
+        }
+        if (!reduced) requestAnimationFrame(rainLoop);
+    }
+
+    paintCity();
+    initRain();
+    rainLoop(performance.now()); // static rain frame even with reduced motion
+
+    var rT;
+    addEventListener('resize', function () {
+        clearTimeout(rT);
+        rT = setTimeout(function () { paintCity(); initRain(); }, 150);
+    });
+})();
+</script>
+<!-- ═══════════════ BR2049 BG : COPY TO HERE ═══════════════ -->
+
+<!-- demo content, just to show the background behind a page -->
+<div class="demo-content">
+    <h1>NOIR</h1>
+    <p>BLADE&nbsp;RUNNER&nbsp;2049&nbsp;MODE</p>
+</div>
+
+</body>
+</html>
